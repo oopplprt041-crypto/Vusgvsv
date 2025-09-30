@@ -196,7 +196,7 @@ do
             while true do
                 for _, item in ipairs(itemList) do
                     if activeItems[item] then
-                        for i = 1, 10 do
+                        for i = 1, 6 do
                             local success, err = pcall(function()
                                 local args = {item}
                                 ReplicatedStorage:WaitForChild("Remotes"):WaitForChild(remoteName):FireServer(unpack(args))
