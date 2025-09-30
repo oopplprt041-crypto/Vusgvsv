@@ -1,5 +1,5 @@
 --// =========================
---// PANEL 1 : Jump + Walk + Teleport
+--// PANEL 1 : Jump + Walk + Teleport (สลับพิกัดทุก 10 นาที)
 --// =========================
 do
     local Players = game:GetService("Players")
@@ -71,7 +71,14 @@ do
         end
     end)
 
+    -- จุดวาป 2 จุด
+    local teleportPoints = {
+        Vector3.new(-232, 3, 752),
+        Vector3.new(-130, 9, 738)
+    }
+    local tpIndex = 1
     local minutes = 0
+
     task.spawn(function()
         while true do
             if autoActive and LocalPlayer.Character then
@@ -87,8 +94,9 @@ do
                 minutes = minutes + 1
                 if minutes >= 10 then
                     minutes = 0
+                    tpIndex = (tpIndex % #teleportPoints) + 1
                     if root then
-                        root.CFrame = CFrame.new(-232, 3, 752)
+                        root.CFrame = CFrame.new(teleportPoints[tpIndex])
                     end
                 end
             end
